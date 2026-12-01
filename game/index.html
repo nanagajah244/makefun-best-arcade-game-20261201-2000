@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOID HARVEST — 12 waves, 9 enemy types, boss every 4th wave, 7 power-ups</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05060f; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #game {
+    display: block;
+    width: min(100vw, calc(100vh * 1.5));
+    height: min(100vh, calc(100vw / 1.5));
+    image-rendering: auto;
+    cursor: crosshair;
+    background: #05060f;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="VOID HARVEST: fly the salvage skiff with WASD or arrow keys, aim with the mouse, hold click or space to fire. Twelve waves, nine enemy types, a boss every fourth wave, seven power-ups."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module">
+  import { boot } from './src/main.js';
+  boot(document.getElementById('game'));
+</script>
+</body>
+</html>
